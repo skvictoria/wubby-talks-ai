@@ -1,0 +1,9 @@
+# manimgl picks this up when run from the repo root
+directories:
+  subdirs:
+    output: "media"
+camera:
+  background_color: "#000000"
+tex:
+  # "default" needs dsfont.sty, which BasicTeX doesn't ship
+  template: "basic"
