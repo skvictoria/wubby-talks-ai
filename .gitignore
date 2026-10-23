@@ -3,3 +3,6 @@ media/
 __pycache__/
 *.pyc
 .DS_Store
+
+# third-party reference notes (not ours to redistribute)
+images/

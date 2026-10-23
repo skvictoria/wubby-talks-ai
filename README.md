@@ -42,3 +42,29 @@ A toy LLaVA-style VLM (12×12 image, patch 4, vision dim 5, language dim 6, voca
 ```
 
 To use your own picture for the pixel grid, save it as `videos/vlm/assets/painting.png`.
+
+### Transformer: the basic principles — `videos/transformer/transformer_basics.py`
+
+Follows pages 2–14 of the study notes in `images/`. All example numbers are computed with numpy
+(the X → Q, K, V → attention example is one continuous calculation for the tokens "I love AI").
+
+| Scene | What it shows |
+| --- | --- |
+| `TransformerTitle` | title + roadmap |
+| `WhyTransformer` | RNN step-by-step vs. all-to-all attention in parallel |
+| `TokensAndEmbeddings` | text → tokens → ids → embedding lookup |
+| `PositionalEncoding` | order-blindness, sin/cos curves → PE table, embedding + PE |
+| `QueriesKeysValues` | Q = XW_Q, K = XW_K, V = XW_V with one entry worked out |
+| `ScaledDotProductAttention` | QKᵀ → ÷√d_k → softmax → × V |
+| `AttentionAsLines` | weights as connections, output as weighted sum of values |
+| `MultiHeadAttention` | h heads → concat → W^O, BERT-base 768 = 12 × 64 |
+| `CausalMask` | −∞ mask → lower-triangular attention |
+| `TransformerLayer` | MHA → Add & Norm → FFN (768 → 3072 → 768) → Add & Norm, × N |
+| `EncoderVsDecoder` | cross-attention; encoder-only / decoder-only / encoder–decoder |
+| `TrainingObjective` | shifted targets, −log p, cross-entropy loss |
+| `InferenceDecoding` | softmax, greedy / top-k / top-p, append & repeat |
+| `KVCache` | recompute (21) vs. cached (6) K, V computations |
+
+```bash
+.venv/bin/manimgl videos/transformer/transformer_basics.py -a -w --hd
+```
