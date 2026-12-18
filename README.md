@@ -68,3 +68,26 @@ Follows pages 2–14 of the study notes in `images/`. All example numbers are co
 ```bash
 .venv/bin/manimgl videos/transformer/transformer_basics.py -a -w --hd
 ```
+
+### IntenDiff (WACV 2027 oral, 4 min) — `videos/intendiff/intendiff_wacv.py`
+
+Clips for the talk on *Intent Makes the Difference: Intention Diffusion for Action Anticipation*.
+Narration and timings are in `videos/intendiff/TALK_SCRIPT.md`; frames in `videos/intendiff/assets/` are cropped from Fig. 1 of the paper.
+
+| Scene | What it shows |
+| --- | --- |
+| `IntenDiffTitle` | title, authors |
+| `TwoUncertainties` | partial video → future; prior stochastic samples drift to other intentions |
+| `SubIntentionHierarchy` | G → sub-intentions I₀…I_T → actions, Eq. (1) |
+| `IntentionDiffusion` | G → noise → reverse chain with CATT(I, G) → S trajectories, L_global |
+| `VLMAlignment` | VLM anchors μ_ℓ, time-wise contrastive alignment, L_vlm, L_intent |
+| `IntentionSpace` | S_G, residuals, tangent vs normal, γ-anchored tokens, Eq. (2)(6)(7)(9) |
+| `ActionDiffusion` | tokens → MLP → m̄_ℓ → causal attention → denoise the future, L_act |
+| `SampleComparison` | GTD samples drift vs IntenDiff samples stay "making coffee" |
+| `MainResults` | mean MoC over all (α, β), six benchmarks |
+| `AblationLadder` | component ablation + label-free vs human labels |
+| `IntenDiffRecap` | whole pipeline |
+
+```bash
+.venv/bin/manimgl videos/intendiff/intendiff_wacv.py -a -w --hd
+```
