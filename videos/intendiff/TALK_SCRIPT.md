@@ -1,18 +1,18 @@
 # IntenDiff: 4-minute WACV oral, narration script
 
 One clip per slide, rendered from `intendiff_wacv.py` (`media/<Scene>.mp4`).
-The clips add up to about 3:07; each ends on a still frame, so the rest of the 4 minutes is spent talking over those frames.
-Target: about 560 words, roughly 4:00 at 140 words per minute. Lines marked *(cut)* can go if time runs short.
+The clips add up to about 3:35; each ends on a still frame, so the rest of the 4 minutes is spent talking over those frames.
+Target: about 570 words, roughly 4:00 at 140 words per minute. Lines marked *(cut)* can go if time runs short.
 
 | # | Clip | Speaking time | Clip length |
 |---|------|------|------|
 | 1 | `IntenDiffTitle` | 0:00–0:10 | 9.5 s |
-| 2 | `TwoUncertainties` | 0:10–0:45 | 18.3 s |
-| 3 | `SubIntentionHierarchy` | 0:45–1:10 | 21.7 s |
-| 4 | `IntentionDiffusion` | 1:10–1:38 | 22.5 s |
-| 5 | `VLMAlignment` | 1:38–2:03 | 24.3 s |
-| 6 | `IntentionSpace` | 2:03–2:38 | 26.0 s |
-| 7 | `ActionDiffusion` | 2:38–3:03 | 21.7 s |
+| 2 | `TwoUncertainties` | 0:10–1:00 | 44.4 s |
+| 3 | `SubIntentionHierarchy` | 1:00–1:20 | 35.0 s |
+| 4 | `IntentionDiffusion` | 1:20–1:45 | 32.5 s |
+| 5 | `VLMAlignmentLinked` | 1:45–2:05 | 25.2 s |
+| 6 | `IntentionSpaceLinked` | 2:05–2:38 | 36.5 s |
+| 7 | `ActionDiffusionLinked` | 2:38–3:03 | 29.1 s |
 | 8 | `SampleComparison` | 3:03–3:15 | 12.0 s |
 | 9 | `MainResults` | 3:15–3:35 | 11.7 s |
 | 10 | `AblationLadder` | 3:35–3:52 | 8.5 s |
@@ -24,16 +24,23 @@ Target: about 560 words, roughly 4:00 at 140 words per minute. Lines marked *(cu
 Hi, I'm Seulgi Kim from Georgia Tech. I'll present IntenDiff: Intention Diffusion for Action Anticipation.
 
 **2 · Two uncertainties**
-Action anticipation means predicting future actions from a partially observed video. Here, someone picks up a cup and opens a coffee packet. What happens next?
-There are two kinds of uncertainty. The first is observation-level: the frames are partial and noisy. The second is intention-level: the same frames can point to different intentions.
-Stochastic diffusion models like GTD sample many futures, but they model only the first kind. So their samples drift to "cleaning dishes" or "making a pancake." *(cut)* Intention-based methods take the other route: they predict one static global intention and treat it as certain.
+Action anticipation means watching part of a video and predicting what comes next.
+The model faces two kinds of uncertainty.
+Observation-level: what am I seeing? Is this a coffee packet, or a snack bag?
+Intention-level: why is the person doing this? Even if we see the same frame clearly, is the goal coffee, dishes, or pancakes?
+One is uncertainty in the frames; the other is beyond them.
+Here, the person is clearly making coffee, so every action should be about coffee.
+But look at the action sequences GTD, a stochastic model, samples across the video. The first is fine. The second adds flour and loads the dishwasher; the third mixes pancake ingredients.
+These have no place in this video. GTD predicts them because it samples actions without the intention.
 
 **3 · Sub-intentions**
-Our key observation is that intentions change over time. "Making coffee" unfolds into sub-intentions: preparing to make coffee, using the coffee maker, getting ready to pour.
-So we place a sequence of sub-intentions, I-zero to I-T, between the global intention G and the future actions. This splits the problem into two diffusion stages. Intention Diffusion samples the sub-intentions. Action Diffusion predicts actions conditioned on them. The sub-intentions are sampled; we never annotate them.
+So, why don't we model the intention?
+From the frames, we can infer the global intention G: making coffee. But an intention is not static. Under G, each moment has its own sub-intention: preparing to make coffee, using the coffee maker, getting ready to pour. These sub-intentions, I-zero to I-T, continue into the future, and the actions are predicted from them, so they stay with making coffee.
+This splits the problem into two diffusion stages: Intention Diffusion samples the sub-intentions, and Action Diffusion predicts actions conditioned on them. *(cut)* The sub-intentions are sampled; we never annotate them.
 
 **4 · Intention Diffusion**
-The global intention G is a CLIP text embedding. We have no sub-intention labels, so the forward process starts from G itself and adds Gaussian noise.
+First, the right-hand factor: Intention Diffusion, the step from G to the sub-intentions.
+G is the CLIP text embedding of "making coffee". We have no sub-intention labels, so the forward process starts from G itself and adds Gaussian noise.
 In the reverse chain, G is injected at every step through self-conditioning and causal attention. Each run gives a different sub-intention trajectory, so we draw S of them. A cosine loss keeps every sub-intention close to G.
 
 **5 · VLM alignment**
