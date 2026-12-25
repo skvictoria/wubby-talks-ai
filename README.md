@@ -24,10 +24,10 @@ A toy LLaVA-style VLM (12×12 image, patch 4, vision dim 5, language dim 6, voca
 | --- | --- |
 | `TitleCard` | image + prompt → VLM → caption |
 | `ImageToPatches` | 12×12 image → 3×3 patches → (9, 16) matrix |
-| `VisionEncoder` | CLIP ViT → (10, 5) with CLS → MLP connector → (10, 6) |
+| `VisionEncoder` | CLS token + patches → CLIP ViT → (10, 5); what CLS is; LLaVA drops it → (9, 5) → MLP connector → (9, 6) |
 | `TextEmbedding` | "Describe this Image" → token ids → embedding lookup → (3, 6) |
-| `ContextWindow` | concat into X (13, 6); everything in context = more rows |
-| `DecoderAndHead` | decoder blocks → H · Eᵀ = logits (13, 32) → softmax → "a" |
+| `ContextWindow` | concat into X (12, 6); each context item (prompt, tools, image, PDF…) is vision or text rows of X |
+| `DecoderAndHead` | 32 decoder blocks; inside one: masked self-attention (3 example rows) → H · Eᵀ = logits (12, 32) → softmax → "a" |
 | `AutoregressiveGeneration` | append the word, repeat until `<eos>` |
 | `FullPipeline` | zoomed-out recap |
 
@@ -41,7 +41,20 @@ A toy LLaVA-style VLM (12×12 image, patch 4, vision dim 5, language dim 6, voca
 .venv/bin/manimgl videos/vlm/vlm_overview.py -a -w --hd
 ```
 
-To use your own picture for the pixel grid, save it as `videos/vlm/assets/painting.png`.
+Narration for the full-length cut (~3:25): `videos/vlm/LONG_SCRIPT.md`.
+
+To use your own picture for the pixel grid, save it as `videos/vlm/assets/image.png` (default: a 12×12 pixel-art cat).
+
+**Short cut (~1:45, Korean narration):** every scene has a `...Short` variant (fewer details, shorter pauses).
+Narration script and timings: `videos/vlm/SHORT_SCRIPT.md`.
+
+```bash
+for s in TitleCard ImageToPatches VisionEncoder TextEmbedding ContextWindow \
+         DecoderAndHead AutoregressiveGeneration FullPipeline; do
+  .venv/bin/manimgl videos/vlm/vlm_overview.py ${s}Short -w --hd
+done
+videos/vlm/concat_short.sh   # → media/VLMShort.mp4
+```
 
 ### Transformer: the basic principles — `videos/transformer/transformer_basics.py`
 

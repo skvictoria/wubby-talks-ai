@@ -1,0 +1,25 @@
+# 영상 아이디어 브레인스토밍
+
+## 모델끼리 비교: "같은 일을 서로 다르게 푸는 법"
+계기: VLM 영상의 CLS 토큰 장면. CLIP이 왜 CLS를 쓰고 LLaVA는 왜 버리는지 설명하다가 나온 아이디어 (2026-12-23).
+
+### A. "요약 토큰 하나" 계보: BERT → ViT → CLIP → LLaVA
+- BERT: 문장 분류용으로 `[CLS]`를 처음 씀 (텍스트 전용 인코더, VLM은 아님)
+- ViT: CLS를 이미지에 그대로 가져옴 (논문에서는 평균 pooling도 비슷한 성능이라고 함)
+- CLIP: CLS 출력 = 이미지 벡터 → 캡션 벡터와 contrastive 학습. 텍스트 쪽은 CLS 대신 문장 끝(EOT) 토큰을 씀
+- LLaVA: CLS를 버리고 패치 토큰을 전부 LLM에 넘김 (세부 정보가 필요해서)
+- SigLIP: CLS 대신 attention pooling
+- 핵심 질문: "토큰 여러 개를 벡터 하나로 어떻게 줄일까?" 그리고 "언제 줄이면 안 될까?"
+- 기존 씬 재사용: `VisionEncoder`의 CLS attention 장면, transformer 영상의 attention 장면
+
+### B. VLM 아키텍처 비교: 이미지를 LLM에 어떻게 넣을까?
+- CLIP: 인코더 두 개, 생성은 못 함 (검색, 분류용)
+- LLaVA: 패치 토큰 → MLP 커넥터 → LLM 입력 앞에 붙임 (지금 영상)
+- BLIP-2: Q-Former가 learnable query 32개로 이미지 정보를 압축해서 넘김
+- Flamingo: LLM 층 사이에 cross-attention을 끼워 넣음 (입력에 붙이지 않음)
+- 비교 축: 이미지 토큰 수, 어디에 넣는지(입력 vs 층 사이), 무엇을 학습하고 무엇을 고정하는지
+- 기존 씬 재사용: `ContextWindow`(입력에 붙이기), transformer 영상의 `EncoderVsDecoder`(cross-attention)
+
+## 지금 VLM 영상에서 남은 아이디어
+- (VLM 영상에서는 뺌) CLIP이 CLS 벡터를 캡션 벡터와 맞추도록 학습된다는 내용은 아이디어 A 영상에서 다루기
+- (VLM 영상에서는 뺌) CLIP 단독 영상에서 다루기: 336×336 입력, 패치 14 → 336/14 × 336/14 = 576 토큰
