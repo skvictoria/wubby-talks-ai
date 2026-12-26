@@ -4,6 +4,7 @@
 계기: VLM 영상의 CLS 토큰 장면. CLIP이 왜 CLS를 쓰고 LLaVA는 왜 버리는지 설명하다가 나온 아이디어 (2026-12-23).
 
 ### A. "요약 토큰 하나" 계보: BERT → ViT → CLIP → LLaVA
+→ 다음 영상으로 결정 (2026-12-25). 장면 구성: `videos/cls_lineage/PLAN.md`
 - BERT: 문장 분류용으로 `[CLS]`를 처음 씀 (텍스트 전용 인코더, VLM은 아님)
 - ViT: CLS를 이미지에 그대로 가져옴 (논문에서는 평균 pooling도 비슷한 성능이라고 함)
 - CLIP: CLS 출력 = 이미지 벡터 → 캡션 벡터와 contrastive 학습. 텍스트 쪽은 CLS 대신 문장 끝(EOT) 토큰을 씀

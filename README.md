@@ -18,6 +18,8 @@ writes output to `media/`, and uses the `basic` TeX template so BasicTeX works w
 
 ### How do vision-language models generally work? — `videos/vlm/vlm_overview.py`
 
+▶️ YouTube: https://youtu.be/5n5uHjw5Qj0
+
 A toy LLaVA-style VLM (12×12 image, patch 4, vision dim 5, language dim 6, vocab 32):
 
 | Scene | What it shows |
@@ -103,4 +105,19 @@ Narration and timings are in `videos/intendiff/TALK_SCRIPT.md`; frames in `video
 
 ```bash
 .venv/bin/manimgl videos/intendiff/intendiff_wacv.py -a -w --hd
+```
+
+### One token to summarize them all (CLS lineage, in progress) — `videos/cls_lineage/cls_lineage.py`
+
+BERT → ViT → CLIP → LLaVA → SigLIP: how to squash N tokens into one vector, and when not to.
+Scene plan and Korean narration notes: `videos/cls_lineage/PLAN.md`.
+
+| Scene | What it shows |
+| --- | --- |
+| `WubbyRewind` | 7 s intro: wubby watches the VLM short (sped up for us), pauses on the CLS token and wonders "CLS?" |
+
+```bash
+.venv/bin/python videos/cls_lineage/make_wubby.py    # wubby cut out of the channel banner → assets/wubby*.png
+.venv/bin/python videos/cls_lineage/make_rewind.py   # frames of media/VLMShort.mp4 up to 22 s → assets/rewind/
+.venv/bin/manimgl videos/cls_lineage/cls_lineage.py WubbyRewind -w --hd
 ```
