@@ -107,25 +107,29 @@ Narration and timings are in `videos/intendiff/TALK_SCRIPT.md`; frames in `video
 .venv/bin/manimgl videos/intendiff/intendiff_wacv.py -a -w --hd
 ```
 
-### One token to summarize them all (CLS lineage) — `videos/cls_lineage/cls_lineage.py`
+### What is CLS token? (CLS lineage) — `videos/cls_lineage/cls_lineage.py`
 
 BERT → ViT → CLIP → LLaVA → SigLIP: how to squash N tokens into one vector, and when not to.
-Scene plan and Korean narration notes: `videos/cls_lineage/PLAN.md`.
+On-screen text is kept to titles and labels; the narration explains. Scene plan: `videos/cls_lineage/PLAN.md`.
 
 | Scene | What it shows |
 | --- | --- |
-| `WubbyRewind` | 7 s intro: wubby watches the VLM short (sped up for us), pauses on the CLS token and wonders "CLS?" |
-| `LineageTitle` | the CLS bar lifts off the paused video into the title; timeline BERT → ViT → CLIP → LLaVA → SigLIP with where each keeps its summary; "N tokens → 1 vector: how? …and when shouldn't we?" |
-| `WhyOneVector` | "I love AI" → H (3, 4); tasks want one (1, d) vector while N varies; mean pooling worked out; every token weighs 1/N → "what if the model learned its own summary?" → CLS |
-| `BertCLS` | `[CLS]` put in front; attention → C → classifier; NSP: `[CLS] A [SEP] B [SEP]`, IsNext / NotNext from C only, the error flows back through C to both sentences; twist: RoBERTa drops NSP, Sentence-BERT uses the mean |
-| `ViTCLS` | same layout as `BertCLS` with the VLM cat cut into 9 patch tokens; C → classification head → cat; ViT appendix: mean of the patch outputs (GAP) is about as accurate → CLS is a convention |
-| `CLIPContrastive` | image vector = first token (CLS), text vector = last token (EOS); no mask vs causal mask matrices explain why; 3 images × 3 captions similarity matrix computed live from a toy 2-D space as the vectors align |
-| `LLaVADropsCLS` | "What is to the LEFT of the cat?": one CLS vector knows what, not where; LLaVA drops CLS and passes all 9 patch tokens in order → "A tree."; real size 336/14 = 24, 24×24 = 576 tokens; when to summarize vs keep every token |
-| `SigLIPAttnPool` | no CLS: a learned query outside the sequence attends to every output once (MAP head), weights and v = Σ αᵢ hᵢ; CLS vs attention pooling side by side; the name: sigmoid loss vs CLIP's softmax |
-| `LineageRecap` | family tree: N tokens → 1 vector? → [CLS] / last token / mean / attention pooling / no summary; "It became a choice."; wubby returns: "Got it!" |
+| `LineageTitle` | "What is CLS token?" + timeline BERT → ViT → CLIP → LLaVA → SigLIP, with where each keeps its summary |
+| `WhyOneVector` | "I love AI" → H (3, 4); a (1, d) slot for classify / search while N varies 3 → 7 → 512; mean pooling worked out; × 1/3 on every row → a CLS token appears |
+| `BertCLS` | `[CLS]` put in front; attention → C → W → positive; NSP: `[CLS] A [SEP] B [SEP]`, IsNext ✓; random B → wrong ✗, the error flows back through C to both sentences → ✓ |
+| `ViTCLS` | same layout as `BertCLS` with the VLM cat cut into 9 patch tokens; C → W → cat |
+| `CLIPContrastive` | image vector from the first token (CLS), text vector from the last (EOS); no mask vs causal mask; 3 images × 3 captions similarity matrix computed live as the vectors align |
+| `LLaVADropsCLS` | "What is to the LEFT of the cat?": one CLS vector → "...somewhere?"; LLaVA drops CLS, passes all 9 patch tokens in order → "A tree." |
+| `SigLIPAttnPool` | no CLS: a learned query q outside the sequence pools every output once (MAP head); CLS vs attention pooling side by side |
+| `LineageRecap` | the opening timeline returns and its glyphs regroup into a tree of five answers: [CLS] / last token / mean / attention pooling / no summary |
+
+`WubbyRewind` (wubby fast-forwards the VLM short and asks "CLS?") is kept in the file but not used in the video.
 
 ```bash
+.venv/bin/manimgl videos/cls_lineage/cls_lineage.py LineageTitle WhyOneVector BertCLS ViTCLS \
+    CLIPContrastive LLaVADropsCLS SigLIPAttnPool LineageRecap -w --hd
+videos/cls_lineage/concat.sh   # → media/CLSLineage.mp4 (~2:07)
+# only for WubbyRewind:
 .venv/bin/python videos/cls_lineage/make_wubby.py    # wubby cut out of the channel banner → assets/wubby*.png
 .venv/bin/python videos/cls_lineage/make_rewind.py   # frames of media/VLMShort.mp4 up to 22 s → assets/rewind/
-.venv/bin/manimgl videos/cls_lineage/cls_lineage.py WubbyRewind LineageTitle WhyOneVector BertCLS ViTCLS CLIPContrastive LLaVADropsCLS SigLIPAttnPool LineageRecap -w --hd
 ```

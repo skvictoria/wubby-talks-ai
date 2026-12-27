@@ -6,6 +6,22 @@
 
 ---
 
+## v2 편집 (2026-12-27): 글자는 빼고 애니메이션만
+
+설명은 내레이션으로 하고, 화면에는 제목과 꼭 필요한 라벨만 남김. 아래 장면별 표(v1)에 적힌 설명 문장, 단계별 제목 중 상당수는 지금 영상에서 빠졌음.
+
+| 순서 | 장면 | 길이 | v1에서 바뀐 점 |
+| --- | --- | --- | --- |
+| – | `WubbyRewind` | – | **영상에서 안 씀** (코드는 남김) |
+| 1 | `LineageTitle` | 7.9초 | 검은 화면에서 바로 시작. 제목 **"What is CLS token?"**(CLS만 파랑) → 타임라인. "N tokens → 1 vector: how?", "...and when shouldn't we?", LLaVA 강조 삭제 |
+| 2 | `WhyOneVector` | 17.7초 | 단계별 제목 5개, "N changes with the sentence. d doesn't." 삭제 (N이 3 → 7 → 512로 바뀌는 애니메이션은 남김) |
+| 3 | `BertCLS` | 24.7초 | 제목 **BERT (2018)** 하나만. 설명 문장 전부 삭제, 인코더 라벨은 "Encoder", W의 차원 표기 삭제, 문장 라벨은 A / B만. 정답은 ✓ / ✗ 표시로만. **Twist 부분 삭제** |
+| 4 | `ViTCLS` | 10.9초 | 제목 **ViT (2020)**, 설명 문장과 "classification head" 라벨 삭제, 인코더 라벨 "Encoder". **"Do we even need [CLS]?"(GAP) 부분 삭제** |
+| 5 | `CLIPContrastive` | 24.6초 | 제목 **CLIP (2021)** 하나만. 인코더 라벨은 "image encoder", "text encoder". first/last token 라벨, "Why?", 마스크 설명은 "no mask" / "causal mask" 라벨과 ✓ / ✗만 남김. 범례 외 설명 문장 삭제 |
+| 6 | `LLaVADropsCLS` | 14.3초 | **"Real size"(576 토큰)부터 끝까지 삭제** ("A tree."에서 끝). 제목 **LLaVA (2023)**, 경로 설명·"knows WHAT, not WHERE"·"token order = patch position" 삭제. 질문과 LLM의 두 답("...somewhere?", "A tree.")은 남김 |
+| 7 | `SigLIPAttnPool` | 16.0초 | 제목 **SigLIP (2023)**, "no [CLS]"·"learned query" 설명·수식·"one vector"·MAP head 각주 삭제 (q 표시와 가중치 숫자는 남김), 인코더 라벨 "Encoder". 비교 패널은 "[CLS]" / "attention pooling" 라벨만. **"And the name?"(sigmoid loss) 부분 삭제** |
+| 8 | `LineageRecap` | 11.4초 | **wubby 삭제**. "One question, five answers", "N tokens → 1 vector?"(뿌리는 노란 점으로), 괄호 라벨, 마지막 문장 삭제 (괄호는 남김). 처음에 오프닝의 타임라인이 다시 나오고, 각 모델 그림이 계보도의 칸으로 날아가 모임 (BERT, ViT → [CLS] / CLIP → [CLS] + last token / LLaVA → no summary / SigLIP → attention pooling / mean은 새로 등장) |
+
 ## 0 · `WubbyRewind` (7초, 인트로)
 
 wubby가 VLM 영상을 보다가 CLS 장면에서 멈추고 "CLS가 뭐지?" 하고 궁금해하는 장면.
