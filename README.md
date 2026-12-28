@@ -109,8 +109,11 @@ Narration and timings are in `videos/intendiff/TALK_SCRIPT.md`; frames in `video
 
 ### What is CLS token? (CLS lineage) — `videos/cls_lineage/cls_lineage.py`
 
+▶️ YouTube: https://youtu.be/i0TK7uJrDwY
+
 BERT → ViT → CLIP → LLaVA → SigLIP: how to squash N tokens into one vector, and when not to.
-On-screen text is kept to titles and labels; the narration explains. Scene plan: `videos/cls_lineage/PLAN.md`.
+On-screen text is kept to titles and labels; the narration explains.
+Narration (Korean, timed to the joined video): `videos/cls_lineage/SCRIPT.md`. Scene plan: `videos/cls_lineage/PLAN.md`.
 
 | Scene | What it shows |
 | --- | --- |
