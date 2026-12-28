@@ -14,6 +14,7 @@
 - 기존 씬 재사용: `VisionEncoder`의 CLS attention 장면, transformer 영상의 attention 장면
 
 ### B. VLM 아키텍처 비교: 이미지를 LLM에 어떻게 넣을까?
+→ 다음 영상으로 결정 (2026-12-27). 계보: Flamingo → BLIP-2 → LLaVA → LLaVA-NeXT → Qwen2-VL. 장면 구성: `videos/vision_bridge/PLAN.md`
 - CLIP: 인코더 두 개, 생성은 못 함 (검색, 분류용)
 - LLaVA: 패치 토큰 → MLP 커넥터 → LLM 입력 앞에 붙임 (지금 영상)
 - BLIP-2: Q-Former가 learnable query 32개로 이미지 정보를 압축해서 넘김
