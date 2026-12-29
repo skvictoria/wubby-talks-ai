@@ -136,3 +136,29 @@ videos/cls_lineage/concat.sh   # → media/CLSLineage.mp4 (~2:07)
 .venv/bin/python videos/cls_lineage/make_wubby.py    # wubby cut out of the channel banner → assets/wubby*.png
 .venv/bin/python videos/cls_lineage/make_rewind.py   # frames of media/VLMShort.mp4 up to 22 s → assets/rewind/
 ```
+
+### How do images get into an LLM? (vision bridge) — `videos/vision_bridge/vision_bridge.py`
+
+▶️ YouTube: https://youtu.be/wDtWPz5lrgY
+
+Flamingo → BLIP-2 → LLaVA → LLaVA-NeXT → Qwen2-VL, compared on two axes: *where* the image goes
+(inside the LLM layers vs. the input) and *how many* image tokens (64 → 32 → 576 → 2,880 → depends on the image).
+On-screen text is kept to titles and labels; the narration explains.
+Narration (Korean, timed to the joined video): `videos/vision_bridge/SCRIPT.md`. Scene plan: `videos/vision_bridge/PLAN.md`.
+
+| Scene | What it shows |
+| --- | --- |
+| `BridgeTitle` | "How do images get into an LLM?" + timeline of the five models with a glyph for each |
+| `TheGap` | patch tokens (dim 5) vs text tokens (dim 6): a vision vector bounces off the LLM; two arrows ask *inside the layers* or *in front of the input*, and the count "9" asks *how many* |
+| `FlamingoXAttn` | frozen LLM tower; Perceiver Resampler latents read the patches (64); gated xattn layers slide in between; text climbs with the gate closed, then open |
+| `BLIP2QFormer` | frozen image encoder and LLM; Q-Former queries compress the patches (32) → linear → in front of the text; the dropped patches fade (256 → 32) |
+| `LLaVAProject` | every patch token → MLP → in front of the text (576, LLaVA-1.5 numbers); rows compared: Flamingo 0 / BLIP-2 32 / LLaVA 576 |
+| `AnyResTiles` | a big picture → 2×2 tiles + one shrunk view → the same encoder → tokens counted up to 2,880 |
+| `NativeResolution` | wide and tall pictures keep their own shape; (row, col) positions; 2×2 neighbours merge into one token; the two rows have different lengths |
+| `BridgeRecap` | the timeline returns and the models land on a map: inside layers / input × image tokens (log scale), Qwen2-VL as a variable span |
+
+```bash
+.venv/bin/manimgl videos/vision_bridge/vision_bridge.py BridgeTitle TheGap FlamingoXAttn BLIP2QFormer \
+    LLaVAProject AnyResTiles NativeResolution BridgeRecap -w --hd
+videos/vision_bridge/concat.sh   # → media/VisionBridge.mp4 (~2:15)
+```

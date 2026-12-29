@@ -22,6 +22,16 @@
 - 비교 축: 이미지 토큰 수, 어디에 넣는지(입력 vs 층 사이), 무엇을 학습하고 무엇을 고정하는지
 - 기존 씬 재사용: `ContextWindow`(입력에 붙이기), transformer 영상의 `EncoderVsDecoder`(cross-attention)
 
+### C. 위치 인코딩 계보: 토큰은 자기 자리를 어떻게 알까?
+→ 다음 영상으로 결정 (2026-12-28). 계보: Transformer → BERT / ViT → T5 → RoPE → Qwen2-VL (M-RoPE). 장면 구성: `videos/pos_lineage/PLAN.md`
+- 계기: vision bridge 영상에서 Qwen2-VL의 행·열 위치(M-RoPE)를 한 문장으로 넘김
+- 비교 축: 무엇을 알려주나(절대 위치 vs 상대 거리), 어디에 넣나(입력에 더하기 vs 어텐션 안)
+
+### 다른 후보 (2026-12-28 브레인스토밍)
+- 이미지 토큰 줄이기 계보: Q-Former → 2×2 합치기 → pixel shuffle → ToMe → FastV
+- 대조 학습 계보: CLIP → ALIGN → SigLIP → SigLIP 2 (softmax vs sigmoid, 배치 크기)
+- 이미지가 LLM에서 나오는 계보: VQ-VAE → DALL·E → Parti → Chameleon
+
 ## 지금 VLM 영상에서 남은 아이디어
 - (VLM 영상에서는 뺌) CLIP이 CLS 벡터를 캡션 벡터와 맞추도록 학습된다는 내용은 아이디어 A 영상에서 다루기
 - (VLM 영상에서는 뺌) CLIP 단독 영상에서 다루기: 336×336 입력, 패치 14 → 336/14 × 336/14 = 576 토큰
