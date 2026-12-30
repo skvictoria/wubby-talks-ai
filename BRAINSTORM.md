@@ -23,7 +23,7 @@
 - 기존 씬 재사용: `ContextWindow`(입력에 붙이기), transformer 영상의 `EncoderVsDecoder`(cross-attention)
 
 ### C. 위치 인코딩 계보: 토큰은 자기 자리를 어떻게 알까?
-→ 다음 영상으로 결정 (2026-12-28). 계보: Transformer → BERT / ViT → T5 → RoPE → Qwen2-VL (M-RoPE). 장면 구성: `videos/pos_lineage/PLAN.md`
+→ 완성·업로드 (2026-12-29): https://youtu.be/tkGI1qUh2HI. 계보: Transformer → BERT / ViT → T5 → RoPE → Qwen2-VL (M-RoPE) → Qwen3-VL (interleaved). 장면 구성: `videos/pos_lineage/PLAN.md`
 - 계기: vision bridge 영상에서 Qwen2-VL의 행·열 위치(M-RoPE)를 한 문장으로 넘김
 - 비교 축: 무엇을 알려주나(절대 위치 vs 상대 거리), 어디에 넣나(입력에 더하기 vs 어텐션 안)
 

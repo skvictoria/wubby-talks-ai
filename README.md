@@ -165,6 +165,8 @@ videos/vision_bridge/concat.sh   # → media/VisionBridge.mp4 (~2:15)
 
 ### How does a token know its position? (position-encoding lineage) — `videos/pos_lineage/pos_lineage.py`
 
+▶️ YouTube: https://youtu.be/tkGI1qUh2HI
+
 Transformer → BERT / ViT → T5 → RoPE → Qwen2-VL → Qwen3-VL, compared on two axes: *what* is given
 (absolute position vs. relative distance) and *where* it goes (added to the input vs. inside attention).
 One picture runs through the video: each (sin, cos) pair is a clock hand, fast to slow; RoPE turns q and k by those clocks,
