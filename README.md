@@ -162,3 +162,30 @@ Narration (Korean, timed to the joined video): `videos/vision_bridge/SCRIPT.md`.
     LLaVAProject AnyResTiles NativeResolution BridgeRecap -w --hd
 videos/vision_bridge/concat.sh   # → media/VisionBridge.mp4 (~2:15)
 ```
+
+### How does a token know its position? (position-encoding lineage) — `videos/pos_lineage/pos_lineage.py`
+
+Transformer → BERT / ViT → T5 → RoPE → Qwen2-VL → Qwen3-VL, compared on two axes: *what* is given
+(absolute position vs. relative distance) and *where* it goes (added to the input vs. inside attention).
+One picture runs through the video: each (sin, cos) pair is a clock hand, fast to slow; RoPE turns q and k by those clocks,
+M-RoPE splits them into t / h / w, and Qwen3-VL interleaves them.
+On-screen text is kept to titles and labels; the narration explains.
+Narration (Korean, timed to the joined video): `videos/pos_lineage/SCRIPT.md`. Scene plan: `videos/pos_lineage/PLAN.md`.
+
+| Scene | What it shows |
+| --- | --- |
+| `PosTitle` | "How does a token know its position?" + timeline of the six steps with a glyph for each |
+| `OrderBlind` | "I love AI" and "AI love I" through one attention layer (computed with numpy): the outputs are the same vectors, only shuffled; a position tag 0, 1, 2 and two places it could go |
+| `Sinusoidal` | four sine waves, fast to slow; PE(pos) read off them; each (sin, cos) pair as a clock hand turning with the position; embedding + PE at the input |
+| `LearnedPos` | BERT's learned table (rows 0–511), position 512 has no row; ViT flattens 3×3 patches to 0–8, yet the learned rows' similarity shows the grid (toy version of ViT Fig. 7) |
+| `RelativeBias` | T5: no PE on the input; a bias per distance j − i added to q·k before softmax (diagonal stripes); shift to positions 100–104 and nothing changes; far distances share a bucket |
+| `RotaryRoPE` | q at m and k at n turned by mθ and nθ; q·k computed live stays the same when both move, changes when only k moves; two clocks (fast / slow); applied to q and k in every layer, not v |
+| `MRoPE` | flattened, the patch above the centre is 3 away but the left one 1; three clocks t / h / w; image tokens get (0, row, col), text tokens (n, n, n) = plain RoPE |
+| `InterleavedMRoPE` | 12 clocks fast → slow; Qwen2-VL hands them out in blocks (w gets only slow clocks, a step in w barely moves); Qwen3-VL interleaves t h w so every axis has fast and slow clocks |
+| `PosRecap` | the timeline returns and the methods land on a map: added to input / inside attention × absolute / relative, RoPE with an arrow from absolute up to relative |
+
+```bash
+.venv/bin/manimgl videos/pos_lineage/pos_lineage.py PosTitle OrderBlind Sinusoidal LearnedPos \
+    RelativeBias RotaryRoPE MRoPE InterleavedMRoPE PosRecap -w --hd
+videos/pos_lineage/concat.sh   # → media/PosLineage.mp4 (~2:34)
+```
