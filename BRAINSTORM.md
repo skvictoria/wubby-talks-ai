@@ -29,8 +29,17 @@
 
 ### 다른 후보 (2026-12-28 브레인스토밍)
 - 이미지 토큰 줄이기 계보: Q-Former → 2×2 합치기 → pixel shuffle → ToMe → FastV
+  → 완성·업로드 (2026-12-30): https://youtu.be/Smp0AuDrkvY. VisionZip(2025) 추가. 장면 구성: `videos/token_reduction/PLAN.md`
 - 대조 학습 계보: CLIP → ALIGN → SigLIP → SigLIP 2 (softmax vs sigmoid, 배치 크기)
 - 이미지가 LLM에서 나오는 계보: VQ-VAE → DALL·E → Parti → Chameleon
+
+### 다른 후보 (2026-12-30 브레인스토밍)
+계기: 토큰 줄이기 영상 Q&A (LLM 안 어텐션의 위치 편향, 어텐션 싱크, ViT registers, modality imbalance)
+- 어텐션 싱크 계보: StreamingLLM attention sink (2023) → ViT Registers (2023) → Massive Activations (2024) → Gated Attention (2025). "볼 게 없을 때 어텐션은 어디로 가나?"
+- RoPE 늘리기 계보: Position Interpolation → NTK-aware → YaRN → 큰 base (Llama 3, Qwen2). "학습한 길이보다 긴 글을 어떻게 읽나?"
+- KV cache 계보: MHA → MQA → GQA → MLA (DeepSeek-V2). "토큰마다 기억할 걸 어떻게 줄이나?"
+- 언어 쏠림(hallucination) 계보: POPE → VCD → OPERA → … "모델은 왜 사진에 없는 걸 말하나?"
+- 영상 토큰: 프레임 → 시간 축 2프레임 패치(Qwen2-VL) → 프레임 줄이기
 
 ## 지금 VLM 영상에서 남은 아이디어
 - (VLM 영상에서는 뺌) CLIP이 CLS 벡터를 캡션 벡터와 맞추도록 학습된다는 내용은 아이디어 A 영상에서 다루기

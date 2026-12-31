@@ -191,3 +191,30 @@ Narration (Korean, timed to the joined video): `videos/pos_lineage/SCRIPT.md`. S
     RelativeBias RotaryRoPE MRoPE InterleavedMRoPE PosRecap -w --hd
 videos/pos_lineage/concat.sh   # → media/PosLineage.mp4 (~2:34)
 ```
+
+### How do we use fewer image tokens? (token-reduction lineage) — `videos/token_reduction/token_reduction.py`
+
+▶️ YouTube: https://youtu.be/Smp0AuDrkvY
+
+BLIP-2 → Qwen2-VL · InternVL → ToMe → FastV → VisionZip, compared on two axes: *where* tokens are cut
+(vision encoder / bridge / inside the LLM) and *how* (merge similar tokens vs. drop unimportant ones).
+One toy runs through the video: the 12×12 cat cut into 4×4 = 16 patch tokens; on-screen counts use the papers' real numbers.
+On-screen text is kept to titles and labels; the narration explains.
+Narration (Korean, timed to the joined video): `videos/token_reduction/SCRIPT.md`. Scene plan and checked facts: `videos/token_reduction/PLAN.md`.
+
+| Scene | What it shows |
+| --- | --- |
+| `ReduceTitle` | "How do we use fewer image tokens?" + timeline of the five steps with a glyph for each |
+| `TokenCost` | cat → 576 image tokens vs. a question → ~10 text tokens (LLaVA-1.5); AnyRes tiles → 2,880 (LLaVA-NeXT); 5× the tokens → ~25× the attention; three places to cut: encoder, bridge, LLM |
+| `FixedQueries` | BLIP-2: 32 learned queries read all 256 patches; a picture with 4× the patches still gives 32 |
+| `MergeNeighbors` | Qwen2-VL: 2×2 neighbours concatenated → MLP → one token (16 → 4); InternVL's pixel shuffle (4×4×C → 2×2×4C) is the same thing |
+| `TokenMerging` | ToMe: per encoder layer, split into A / B, merge the r most similar pairs (computed on the patch pixels), 16 → 12 → 8 → 4; the background collapses into one token, no training |
+| `FastVPrune` | FastV: attention each image token receives, layer 1 → 2 → almost none from layer 3; after layer 2 the half with the least attention is dropped, layers 3–6 get shorter (−50%) |
+| `VisionZip` | VisionZip: CLS attention picks 3 dominant tokens; the other 13 merge into one contextual token (16 → 4) |
+| `ReduceRecap` | the timeline returns and the methods land on a map: encoder / bridge / LLM × drop / merge, bridge · merge highlighted |
+
+```bash
+.venv/bin/manimgl videos/token_reduction/token_reduction.py ReduceTitle TokenCost FixedQueries MergeNeighbors \
+    TokenMerging FastVPrune VisionZip ReduceRecap -w --hd
+videos/token_reduction/concat.sh   # → media/TokenReduction.mp4 (~1:59)
+```
