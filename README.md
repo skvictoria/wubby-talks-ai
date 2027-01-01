@@ -248,3 +248,31 @@ Narration (Korean, timed to the joined video): `videos/rl_intro/SCRIPT.md`. Scen
     AnswerProbability Rollouts RaiseTheGood SFTvsRL TrainingLoop RLRecap -w --hd
 videos/rl_intro/concat.sh   # → media/RLIntro.mp4 (~2:35)
 ```
+
+### Return, value, advantage (RL series, part 2) — `videos/rl_value/rl_value.py`
+
+Second video of the per-topic RL series: how much did each token of an answer contribute? Every idea is shown inside an LLM:
+the return is the final score for every token, the value is "the chance of getting it right if you keep writing from here",
+Q(s, a) = V(s + a) because the environment only appends, and the advantage is V(after) − V(before), large only at the fork token.
+Then where V comes from in practice: Monte Carlo rollouts, a value model (critic, PPO), or the group mean (GRPO).
+The video stands alone (no references to part 1); the toy is the same: "3 + 4 × 2 = ?" (right 11, the left-to-right slip 14), toy values.
+On-screen text is kept to titles and labels; the narration explains.
+Narration (Korean, timed to the joined video): `videos/rl_value/SCRIPT.md`. Scene plan and checked facts: `videos/rl_value/PLAN.md`.
+
+| Scene | What it shows |
+| --- | --- |
+| `ValueTitle` | "Return, value, advantage"; the setting: the LLM writes "3 + 8 = \boxed{11}" token by token (state, action), the checker gives 1; an equal ↑ under every token, then a "?" over each |
+| `ReturnInLLM` | rewards 0, …, 0, 1; from each token a brace to the end sums to G = 1 (all 0 for the wrong answer); the shared "3 +" gets 1 and 0, the deciding "8" the same 1 as "=" |
+| `ValueOfPrefix` | from the state "3 +" keep writing 20 times, 8 end in \boxed{11} → V = 0.4; the same way: prompt only 0.5, "3 + 8" 0.95 |
+| `ValueCurve` | V traced token by token: right answer 0.5 → 0.4 → 0.4 → 0.95 → 0.95 → 1, wrong answer drops to 0.05 at "4"; a dashed line at the fork |
+| `QIsNextV` | from "3 +": candidates "8" / "4" / "…" with π 0.35 / 0.45 / 0.20 are appended; the new states' values are the Q's (0.95 / 0.05 / 0.20); Q(s, a) = V(s + a); the π-weighted average gives back V = 0.4 |
+| `AdvantagePerToken` | A = Q − V = V(after) − V(before); bars per token: "8" +0.55, "4" −0.35, "3" −0.10, the rest ≈ 0; next to the returns (all 1 / all 0) |
+| `ThreeWaysToV` | three panels: Monte Carlo (6 × 20 = 120 rollouts, costly) / value model (a critic gives every V in one pass, an extra model) / group mean (scores 1, 0, 1, 0 → V(prompt) = 0.5, one V per problem) |
+| `GroupMeanVsCritic` | four answers, minus the mean 0.5 → ±0.5; on the right answer the group mean gives every token +0.5, a value model only "8" a big bar; A = G − mean vs. A = V(after) − V(before) |
+| `ValueRecap` | table RL → LLM for return / value / Q / advantage; two questions: A → gradient? and all wrong → mean 0 → A = 0 |
+
+```bash
+.venv/bin/manimgl videos/rl_value/rl_value.py ValueTitle ReturnInLLM ValueOfPrefix ValueCurve \
+    QIsNextV AdvantagePerToken ThreeWaysToV GroupMeanVsCritic ValueRecap -w --hd
+videos/rl_value/concat.sh   # → media/RLValue.mp4 (~2:22)
+```

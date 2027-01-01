@@ -244,7 +244,7 @@ agent, state, action, reward 같은 일반 RL 용어는 이미 아는 내용이�
 
 ## 확인해야 할 사실
 - ✅ 어휘 크기 "~150,000": Qwen2.5 기술 보고서 "151,643 regular tokens" (+ control 토큰 22개; config의 vocab_size는 패딩 때문에 더 큼). 목표 논문들이 Qwen2.5 / Qwen3를 써서 이 숫자를 고름
-- 수학 RL 보상이 규칙 기반 정답 검사(최종 답을 정해진 형식, 예: 상자 안에 쓰게 하고 비교)라는 것: DeepSeek-R1 / DeepSeekMath에서 확인
+- ✅ 수학 RL 보상이 규칙 기반 정답 검사: DeepSeek-R1 "the model is required to provide the final answer in a specified format (e.g., within a box), enabling reliable rule-based verification of correctness" (2027-01-01 확인)
 - "rollout"이 답 하나를 가리키는 말: 목표 논문 HAPO, APIVIS 본문에서 확인됨
 - 용어 정의는 표준 교과서 기준(Sutton & Barto, *Reinforcement Learning: An Introduction*, 2판 2018)
 
