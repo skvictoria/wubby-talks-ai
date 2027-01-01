@@ -218,3 +218,33 @@ Narration (Korean, timed to the joined video): `videos/token_reduction/SCRIPT.md
     TokenMerging FastVPrune VisionZip ReduceRecap -w --hd
 videos/token_reduction/concat.sh   # → media/TokenReduction.mp4 (~1:59)
 ```
+
+### How does RL work for an LLM? (RL series, part 1) — `videos/rl_intro/rl_intro.py`
+
+▶️ YouTube: https://youtu.be/MxwDH58xUM8
+
+First video of a per-topic RL series that builds toward RL post-training papers (RLVR, GRPO and what to do when a group gives no signal);
+roadmap in `BRAINSTORM.md`. General RL is covered in one quick scene; the rest maps every RL word onto an LLM, token by token:
+state = text so far, action = next token, policy = π_θ, episode = rollout, reward = 1 / 0 from a checker at the end.
+One problem runs through the video: "3 + 4 × 2 = ?" (right answer 11, the left-to-right slip gives 14); probabilities are toy numbers.
+On-screen text is kept to titles and labels; the narration explains.
+Narration (Korean, timed to the joined video): `videos/rl_intro/SCRIPT.md`. Scene plan and checked facts: `videos/rl_intro/PLAN.md`.
+
+| Scene | What it shows |
+| --- | --- |
+| `RLTitle` | "How does RL work for an LLM?"; problem → LLM → 11 ✓ 1 / 14 ✗ 0, the reward flows back into the LLM |
+| `RLInOneLoop` | general RL on a 4×4 grid: agent, environment, state, action, reward tape, policy arrows, a sampled episode to the star; the rewarded path's arrows get thicker |
+| `LLMAsAgent` | state = prompt + text so far; the LLM (weights θ) gives probabilities over ~150,000 tokens (Qwen2.5: 151,643); top 5 = π_θ(· \| state); changing θ changes the bars; the sampled token is appended (action) |
+| `TextEnvironment` | while writing, the environment only appends the token and gives 0; no surprises (unlike a slippery grid); at `<eos>` a checker gives the one real reward, 1 |
+| `AnswerProbability` | π_θ(answer) = product of the 12 token probabilities (0.044); log turns it into a sum (−3.13); raising one token raises the answer |
+| `Rollouts` | four answers sampled for the same problem (different lengths); the checker reads only `\boxed{}` → 1, 0, 1, 0; per token the reward is 0 … 0, 1; 4 rollouts |
+| `RaiseTheGood` | scores minus their mean 0.5 → ±0.5, tokens up / down; two answers share "3 +" and split at "8" vs "4"; θ updates the fork 0.35 / 0.45 → 0.60 / 0.20; resampling gives 11 more often |
+| `SFTvsRL` | SFT: given answer, every token × 1; RL: own answers × reward; both "raise log π_θ(tokens)"; the chain θ → probabilities → die → answer → checker → 1 is cut twice, so loss = − reward × log π_θ(answer) |
+| `TrainingLoop` | sample (4 answers per problem) → score (5 / 12) → update θ → the updated model samples the next batch (8 / 12) |
+| `RLRecap` | table RL → LLM; two open questions: how much to raise? and all four wrong → what to raise? |
+
+```bash
+.venv/bin/manimgl videos/rl_intro/rl_intro.py RLTitle RLInOneLoop LLMAsAgent TextEnvironment \
+    AnswerProbability Rollouts RaiseTheGood SFTvsRL TrainingLoop RLRecap -w --hd
+videos/rl_intro/concat.sh   # → media/RLIntro.mp4 (~2:35)
+```
