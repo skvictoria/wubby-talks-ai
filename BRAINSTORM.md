@@ -131,7 +131,7 @@
 | # | 영상 | 다룰 것 |
 | --- | --- | --- |
 | 1 | RL이 뭔가 | agent, environment, state, action, reward, policy. LLM에선 토큰 = action, 풀이 하나 = episode, 정답 여부 = reward → 장면 구성: `videos/rl_intro/PLAN.md`. **완성·업로드 (2027-01-01)** https://youtu.be/MxwDH58xUM8 |
-| 2 | return, value, advantage | 앞으로 받을 보상의 합, V(s), Q(s, a), A = Q − V. "평균보다 얼마나 나았나". LLM 관점 → 장면 구성: `videos/rl_value/PLAN.md` |
+| 2 | return, value, advantage | 앞으로 받을 보상의 합, V(s), Q(s, a), A = Q − V. "평균보다 얼마나 나았나". LLM 관점 → 장면 구성: `videos/rl_value/PLAN.md`. **완성·업로드 (2027-01-01)** https://youtu.be/konsyL9KZdY |
 | 3 | policy gradient (REINFORCE) | 좋은 풀이의 확률은 올리고 나쁜 풀이는 내림. log 확률 × 보상 |
 | 4 | baseline과 분산 | 보상에서 평균을 빼면 같은 방향인데 덜 흔들림 → advantage를 쓰는 이유 |
 | 5 | on-policy vs off-policy, 중요도 샘플링 | 다른 정책이 만든 데이터로 배울 때 비율 π / μ로 보정 |

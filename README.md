@@ -251,6 +251,8 @@ videos/rl_intro/concat.sh   # → media/RLIntro.mp4 (~2:35)
 
 ### Return, value, advantage (RL series, part 2) — `videos/rl_value/rl_value.py`
 
+▶️ YouTube: https://youtu.be/konsyL9KZdY
+
 Second video of the per-topic RL series: how much did each token of an answer contribute? Every idea is shown inside an LLM:
 the return is the final score for every token, the value is "the chance of getting it right if you keep writing from here",
 Q(s, a) = V(s + a) because the environment only appends, and the advantage is V(after) − V(before), large only at the fork token.
